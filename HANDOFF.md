@@ -127,6 +127,13 @@ Kỳ đã quyết (02/10, đã áp dụng):
 - **Ảnh chụp thật ở trang About:** `src/assets/brand/portrait-about.jpg` (ảnh vuông 1024 Kỳ gửi), nằm dưới tiêu đề "Brand Platform". `ChapterOpener` có prop tuỳ chọn `portrait` / `portraitAlt` (trang /core-elements không dùng). Cắt 3:4, có khoảng trống phía trên (`padding-top`) để viền mờ không làm tóc bị xám; mask = dải dọc + oval ngang. Đây là **ảnh chụp**, không phải chân dung minh hoạ của brandbook — ảnh hero trang chủ vẫn giữ nguyên, TODO illustrated portrait vẫn mở.
 - Lưu ý dev: sửa CSS trong `.astro` mà trình duyệt vẫn hiện bản cũ → `npx astro dev stop` rồi chạy lại.
 
+## Session 04/12 — cập nhật thư viện (bản vá bảo mật)
+
+- Kiểm tra tiến độ: local = GitHub (không có bài mới từ 19/10), site live đủ 8 route, khớp commit mới nhất.
+- `npm update` + `npm audit fix` (không `--force`): astro 7.3.3 → 7.4.14, tailwind 4.3.3 → 4.3.5, sitemap 3.7.4 → 3.7.7, sharp 0.35.5 → 0.35.6; undici (con của astro) → 8.14.0. Chỉ đổi `package-lock.json`.
+- Hết cảnh báo astro (moderate) + undici (high). Còn lại đúng 2 cảnh báo `fflate` qua satori — vẫn chấp nhận như 12/10.
+- Kiểm chứng: build 13 trang sạch; so `dist` cũ/mới → mọi HTML/XML/ảnh giống hệt, chỉ khác số phiên bản và cách rút gọn 1 dòng trong script menu mobile (tương đương logic). Đã thử trên preview: mở menu, Esc đóng, focus quay lại nút; đang mở mà màn hình rộng ra → menu đóng, focus về KN.
+
 ## State hiện tại (bản 23/09 sáng — một phần đã lạc hậu)
 
 ### Files đã có (theo brandbook FINAL)
@@ -272,7 +279,9 @@ Trong Vercel dashboard → project → Settings → Domains → Add. Vercel sẽ
 
 ---
 
-**Cập nhật:** 19/10/2026 — Google Search Console đã xác minh + nộp sitemap; link GitHub; ảnh chụp ở đầu trang About.
+**Cập nhật:** 04/12/2026 — cập nhật thư viện vá bảo mật (astro, undici, tailwind…); site không đổi gì về nội dung/giao diện.
+
+**Cập nhật trước nữa nữa:** 19/10/2026 — Google Search Console đã xác minh + nộp sitemap; link GitHub; ảnh chụp ở đầu trang About.
 
 **Cập nhật trước nữa:** 05/10/2026 — đã deploy lên Vercel, `SITE_URL` đã đổi sang URL thật. Git author: Ky Nguyen + GitHub noreply email (set riêng cho repo này).
 

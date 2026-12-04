@@ -116,7 +116,7 @@ Kỳ đã quyết (02/10, đã áp dụng):
 
 ## Session 12/10 (tiếp) — bài thứ 4: Building with AI
 
-- Publish `src/posts/building-the-tool-myself.md` — "Building the tool myself is how I test whether I understand the problem." (pillar Building with AI, ~490 chữ, 2 min). Viết qua workflow 3 bản nháp → biên tập → kiểm chứng; mọi dữ kiện lấy từ CV + trang Builds, không claim kết quả cho Solace (in progress). Kỳ duyệt "publish" 12/10.
+- Publish `src/posts/building-the-tool-myself.md` — "Building the tool myself is how I test whether I understand the problem." (pillar Building with AI, ~490 chữ, 2 min). Viết qua workflow 3 bản nháp → biên tập → kiểm chứng; mọi dữ kiện lấy từ CV + trang Builds, không claim kết quả cho Solace (in progress). Kỳ duyệt "publish" 12/10. **04/12: đã xoá** (xem Session 04/12).
 - Pillar "Building with AI" giờ đã hiện trên /thinking; trang chủ hiện bài này (mới nhất).
 - Câu hỏi còn mở (không chặn): vì sao Solace có browser extension — nếu Kỳ xác nhận lý do, có thể thêm 1 câu sau đoạn hypothesis.
 
@@ -139,7 +139,7 @@ Kỳ đã quyết (02/10, đã áp dụng):
 - **Email** `ky.nguyen259@gmail.com` → hiện ở /contact (nút "Send an email" + dòng email), footer mọi trang.
 - **CV** = `public/Ky-Nguyen-CV.pdf` (file Kỳ gửi, "Nguyen Thanh Ky Profile.pdf", giữ nguyên byte) → link "Download CV" cuối mục Experience trên /about. Kỳ biết CV có số điện thoại và chọn đăng nguyên. Có CV mới → chép đè đúng tên file này.
 - **Bỏ Solace + Voice-Lab** (Kỳ quyết): /builds chỉ còn SSC · HRBP · COE; dòng Builds trên trang chủ theo. `hrefKey`, `solaceUrl`, `voiceLabUrl` gỡ khỏi code. Đừng gợi ý thêm lại.
-- Bài `building-the-tool-myself.md` chuyển `status: draft` (file giữ nguyên, đổi lại `published` là lên lại). Pillar "Building with AI" tự ẩn trên /thinking vì không còn bài; trang chủ hiện bài mới nhất còn lại (`process-is-not-a-system`). URL `/thinking/building-the-tool-myself` và ảnh share của nó giờ 404.
+- Bài `building-the-tool-myself.md` **đã xoá hẳn** (Kỳ yêu cầu 04/12; lúc đầu chuyển draft rồi xoá). Muốn lấy lại nội dung: `git show c495bb0:src/posts/building-the-tool-myself.md`. Pillar "Building with AI" tự ẩn trên /thinking vì không còn bài; trang chủ hiện bài mới nhất còn lại (`process-is-not-a-system`). URL `/thinking/building-the-tool-myself` và ảnh share của nó giờ 404.
 - Chú ý: tiêu đề /builds vẫn là "AI tools I build myself." và intro nói "The systems below…" — giờ chỉ còn 1 mục, không phải AI tool. CV (PDF) vẫn nhắc Solace + Voice-Lab ở mục Technology.
 
 ## State hiện tại (bản 23/09 sáng — một phần đã lạc hậu)

@@ -3,18 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Rule from '../../components/Rule.astro';
 import BuildEntry from '../../components/builds/BuildEntry.astro';
-import { site } from '../../config/site';
-import { builds, buildsPage, type Build } from '../../content/builds';
-
-// External links render only when the URL exists in site.ts — never invented.
-const resolveHref = (key: Build['hrefKey']): string | undefined => {
-  if (!key) return undefined;
-  const value = site[key];
-  return value && value.length > 0 ? value : undefined;
-};
-
-const sourceHrefFor = (build: Build): string | undefined =>
-  site.github && build.slug !== 'ssc-hrbp-coe' ? site.github : undefined;
+import { builds, buildsPage } from '../../content/builds';
 ---
 
 <Base title="Builds" description={buildsPage.description}>
@@ -31,11 +20,7 @@ const sourceHrefFor = (build: Build): string | undefined =>
 
     <div class="builds__list">
       {builds.map((build) => (
-        <BuildEntry
-          build={build}
-          href={resolveHref(build.hrefKey)}
-          sourceHref={sourceHrefFor(build)}
-        />
+        <BuildEntry build={build} />
       ))}
     </div>
 

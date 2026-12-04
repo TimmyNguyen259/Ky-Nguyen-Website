@@ -21,11 +21,9 @@ export const site = {
   url: import.meta.env.SITE as string,
   locale: 'en',
   linkedin: 'https://www.linkedin.com/in/kynt259/',
-  email: '',
-  cvPath: '',
+  email: 'ky.nguyen259@gmail.com',
+  cvPath: '/Ky-Nguyen-CV.pdf',
   github: 'https://github.com/TimmyNguyen259',
-  solaceUrl: '',
-  voiceLabUrl: '',
   ogImage: '/og-default.jpg',
   // Google Search Console "HTML tag" code (the content="…" value only).
   // Empty = no tag. Public by design: it only proves ownership.

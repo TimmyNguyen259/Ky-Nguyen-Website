@@ -56,7 +56,7 @@ Rules quan trọng:
 | KN mark | Chrome (header, mobile-nav topbar) dùng **"KN"** — brandbook: "The KN mark carries the name. Give it breathing space. It should never compete with the thought on the page." Full "KỲ NGUYỄN" chỉ còn ở footer brand column. |
 | Commitment Line | Vẫn có (Nextgen case dùng BELIEF → DECISION → OUTCOME). Palette đã restyled — amber dot + ink line + grey labels. |
 | LinkedIn URL | `https://www.linkedin.com/in/kynt259/` — đã set ở `src/config/site.ts` |
-| Email / CV / GitHub / Solace URL / Voice-Lab URL | **Chưa có** — đã để trống ở site.ts, sẽ hỏi user khi tới bước cần |
+| Email / CV / GitHub | Xong (04/12): email `ky.nguyen259@gmail.com`, CV `public/Ky-Nguyen-CV.pdf`, GitHub trang cá nhân. Solace / Voice-Lab **đã bỏ khỏi site** (04/12). |
 | Vercel site URL | **`https://ky-nguyen-website.vercel.app`** — đã set ở `astro.config.mjs` (`SITE_URL`) |
 | Ảnh | Spec cấm stock/AI-generated — dùng `TODO_IMAGE` marker cho đến khi có ảnh thật |
 | Language toggle | Không làm — site chỉ English |
@@ -123,7 +123,7 @@ Kỳ đã quyết (02/10, đã áp dụng):
 ## Session 19/10 — Search Console, GitHub, ảnh trang About
 
 - **Google Search Console** xác minh xong (thẻ HTML, xem Post-deploy TODO) + đã nộp sitemap.
-- **GitHub:** `site.github` = `https://github.com/TimmyNguyen259` (trang cá nhân, không phải repo website — Kỳ chọn). Hiện ở footer và nút "View on GitHub" dưới Solace + Voice-Lab trên /builds. Khi Solace/Voice-Lab có repo riêng → cần tách link riêng cho từng build (hiện cả hai dùng chung `site.github`).
+- **GitHub:** `site.github` = `https://github.com/TimmyNguyen259` (trang cá nhân, không phải repo website — Kỳ chọn). Hiện ở footer. (Nút "View on GitHub" trên /builds đã mất cùng Solace + Voice-Lab, 04/12.)
 - **Ảnh chụp thật ở trang About:** `src/assets/brand/portrait-about.jpg` (ảnh vuông 1024 Kỳ gửi), nằm dưới tiêu đề "Brand Platform". `ChapterOpener` có prop tuỳ chọn `portrait` / `portraitAlt` (trang /core-elements không dùng). Cắt 3:4, có khoảng trống phía trên (`padding-top`) để viền mờ không làm tóc bị xám; mask = dải dọc + oval ngang. Đây là **ảnh chụp**, không phải chân dung minh hoạ của brandbook — ảnh hero trang chủ vẫn giữ nguyên, TODO illustrated portrait vẫn mở.
 - Lưu ý dev: sửa CSS trong `.astro` mà trình duyệt vẫn hiện bản cũ → `npx astro dev stop` rồi chạy lại.
 
@@ -133,6 +133,14 @@ Kỳ đã quyết (02/10, đã áp dụng):
 - `npm update` + `npm audit fix` (không `--force`): astro 7.3.3 → 7.4.14, tailwind 4.3.3 → 4.3.5, sitemap 3.7.4 → 3.7.7, sharp 0.35.5 → 0.35.6; undici (con của astro) → 8.14.0. Chỉ đổi `package-lock.json`.
 - Hết cảnh báo astro (moderate) + undici (high). Còn lại đúng 2 cảnh báo `fflate` qua satori — vẫn chấp nhận như 12/10.
 - Kiểm chứng: build 13 trang sạch; so `dist` cũ/mới → mọi HTML/XML/ảnh giống hệt, chỉ khác số phiên bản và cách rút gọn 1 dòng trong script menu mobile (tương đương logic). Đã thử trên preview: mở menu, Esc đóng, focus quay lại nút; đang mở mà màn hình rộng ra → menu đóng, focus về KN.
+
+## Session 04/12 (tiếp) — email, CV, bỏ Solace + Voice-Lab
+
+- **Email** `ky.nguyen259@gmail.com` → hiện ở /contact (nút "Send an email" + dòng email), footer mọi trang.
+- **CV** = `public/Ky-Nguyen-CV.pdf` (file Kỳ gửi, "Nguyen Thanh Ky Profile.pdf", giữ nguyên byte) → link "Download CV" cuối mục Experience trên /about. Kỳ biết CV có số điện thoại và chọn đăng nguyên. Có CV mới → chép đè đúng tên file này.
+- **Bỏ Solace + Voice-Lab** (Kỳ quyết): /builds chỉ còn SSC · HRBP · COE; dòng Builds trên trang chủ theo. `hrefKey`, `solaceUrl`, `voiceLabUrl` gỡ khỏi code. Đừng gợi ý thêm lại.
+- Bài `building-the-tool-myself.md` chuyển `status: draft` (file giữ nguyên, đổi lại `published` là lên lại). Pillar "Building with AI" tự ẩn trên /thinking vì không còn bài; trang chủ hiện bài mới nhất còn lại (`process-is-not-a-system`). URL `/thinking/building-the-tool-myself` và ảnh share của nó giờ 404.
+- Chú ý: tiêu đề /builds vẫn là "AI tools I build myself." và intro nói "The systems below…" — giờ chỉ còn 1 mục, không phải AI tool. CV (PDF) vẫn nhắc Solace + Voice-Lab ở mục Technology.
 
 ## State hiện tại (bản 23/09 sáng — một phần đã lạc hậu)
 
@@ -264,7 +272,7 @@ Trong Vercel dashboard → project → Settings → Domains → Add. Vercel sẽ
 - [x] **Vercel Web Analytics** (06/10) — bật trong dashboard, script inline trong `Base.astro` (chỉ build production), đã kiểm tra `/_vercel/insights/view` → 200. Không cookie.
 - [x] **Google Search Console** (19/10) — property kiểu URL prefix `https://ky-nguyen-website.vercel.app`, xác minh bằng thẻ HTML (mã ở `site.googleSiteVerification`, commit `058023b` — **không xoá**, xoá là mất xác minh). Đã nộp `sitemap-index.xml`. Khi có tên miền riêng → thêm property mới + mã mới.
 - [ ] **Illustrated portrait** — brandbook FINAL §The Portrait: "An illustrated character, built from my real face". 05/10: đã đưa Kỳ brief để làm bằng Claude Design (canvas 1536×1024, figure x≈935–1345 / y≈60–985 để khớp mask hero hiện tại; + bản nền trong suốt, crop vuông 1024, OG 1200×630). Khi có file → thay `src/assets/brand/portrait-cover.jpg`, chỉnh mask nếu lệch.
-- [ ] Điền `email`, `cvPath` (upload PDF vào `public/`), `solaceUrl`, `voiceLabUrl` vào `src/config/site.ts` khi Kỳ có sẵn. (`github` xong 19/10.)
+- [x] `email` + `cvPath` (04/12). `solaceUrl` / `voiceLabUrl` đã gỡ hẳn khỏi `site.ts` vì Kỳ bỏ 2 build này.
 - [x] Viết nội dung cho `process-is-not-a-system` post — publish 05/10.
 - [x] ~~2 case draft~~ — Kỳ quyết xoá (05/10).
 
@@ -279,7 +287,7 @@ Trong Vercel dashboard → project → Settings → Domains → Add. Vercel sẽ
 
 ---
 
-**Cập nhật:** 04/12/2026 — cập nhật thư viện vá bảo mật (astro, undici, tailwind…); site không đổi gì về nội dung/giao diện.
+**Cập nhật:** 04/12/2026 — thư viện vá bảo mật; email + CV lên site; bỏ Solace + Voice-Lab, bài Building with AI về draft.
 
 **Cập nhật trước nữa nữa:** 19/10/2026 — Google Search Console đã xác minh + nộp sitemap; link GitHub; ảnh chụp ở đầu trang About.
 

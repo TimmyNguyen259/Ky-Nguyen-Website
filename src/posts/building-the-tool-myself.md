@@ -3,7 +3,7 @@ title: "Building the tool myself is how I test whether I understand the problem.
 pillar: "Building with AI"
 tension: "A requirements list can describe a pain without understanding it — a working version cannot."
 date: 2026-10-12
-status: published
+status: draft
 pageTitle: "Building the tool myself"
 description: "Notes on Solace and Voice-Lab: why I build tools myself, and why each one needs a hypothesis specific enough to be wrong."
 pattern: "Pain → Hypothesis → Artifact"
